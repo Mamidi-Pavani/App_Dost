@@ -1,0 +1,311 @@
+/* Basic custom styles for layout + custom colors + floating cards */
+
+/* Hero gradient background (subtle) */
+.hero-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(135deg, rgba(239,246,255,1) 0%, rgba(228,233,255,1) 50%, rgba(247,249,255,1) 100%);
+  opacity: 1;
+}
+
+#home > .max-w-7xl {
+  position: relative;
+  z-index: 1; /* ensures text shows above gradient */
+}
+
+
+/* badges */
+.badge {
+  display:inline-block;
+  background: #f8fafc;
+  color: #0f172a;
+  padding: .45rem .9rem;
+  border-radius: .6rem;
+  box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+  font-weight: 600;
+  font-size: .875rem;
+}
+
+.badge.small {
+  font-size: 0.72rem;
+  padding: .35rem .6rem;
+}
+
+/* hero floating cards */
+.floating-card {
+  position: absolute;
+  min-width: 160px;
+  background: white;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 18px 40px rgba(2,6,23,0.08);
+  transform: translateY(0);
+}
+
+/* specific positions */
+.card-1 { top: 18%; right: 10%; }
+.card-2 { top: 45%; right: 28%; }
+.card-3 { top: 30%; right: 4%; }
+
+/* styles for stats panel */
+.stat .text-4xl { font-size: 2.25rem; }
+
+/* feature-box */
+.feature-box { min-height: 150px; }
+
+/* service cards */
+/* 🌈 Gradient Service Cards with Theme Support */
+.service-card {
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid transparent;
+  background: var(--card-gradient);
+  color: var(--text-color);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+}
+
+/* Service card hover */
+.service-card:hover {
+  background: var(--card-hover-gradient);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.35);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* Light Mode Variables */
+body {
+  --card-gradient: linear-gradient(135deg, #fdfbfb, #ebedee);
+  --card-hover-gradient: linear-gradient(135deg, #e0e7ff, #f0f9ff);
+  --text-color: #1e293b;
+  --subtext-color: #475569;
+}
+
+/* Dark Mode Variables */
+.dark body {
+  --card-gradient: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  --card-hover-gradient: linear-gradient(135deg, #e0e7ff, #ffffff);
+  --text-color: #0f172a;
+  --subtext-color: #334155;
+}
+
+/* Text and list color adjustments */
+.service-card p,
+.service-card li {
+  color: var(--subtext-color);
+}
+
+/* Icons inside cards */
+.service-card img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Checkmark icons for list items */
+.service-card ul li::before {
+  content: "✔";
+  color: #22c55e;
+  margin-right: 8px;
+}
+
+/* project cards */
+.project-card .badge { background: rgba(243,244,246,0.9); color: #334155; }
+
+/* process timeline visuals */
+.step-num {
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: white;
+  color: #3b82f6;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(2,6,23,0.12);
+}
+
+/* small OSS card style */
+.oss-card { transition: transform .2s ease; }
+.oss-card:hover { transform: translateY(-8px) }
+
+/* utility nav link */
+.nav-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color .15s ease;
+}
+.nav-link:hover {
+  color: #7c3aed;
+}
+
+/* dark mode small adjustments */
+:root {
+  --card-bg: #ffffff;
+}
+.dark :root {
+  --card-bg: #0f172a;
+}
+
+/* mobile menu */
+#mobileMenu a { color: inherit; }
+
+/* ensure smooth scroll */
+html { scroll-behavior: smooth; }
+
+
+/* ✅ Consistent background for all sections */
+
+/* 🌈 Common Styles for All Modes */
+body {
+  transition: background 0.6s ease, color 0.3s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- 🌞 LIGHT MODE ---------- */
+body {
+  background: linear-gradient(135deg, #f0f4ff 0%, #eaf0ff 50%, #f7faff 100%);
+  color: #1e293b; /* Dark text for readability */
+}
+
+/* Header & Footer */
+header,
+footer {
+  background-color: #ffffffcc;
+  color: #1e293b;
+  backdrop-filter: blur(10px);
+}
+
+/* Section Cards / Boxes */
+section,
+.card,
+.feature-card {
+  background-color: #ffffffcc;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+}
+
+/* Buttons (Light Mode) */
+button,
+.btn-primary {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+}
+button:hover,
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+/* ---------- 🌙 DARK MODE ---------- */
+.dark body {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e293b 100%);
+  color: #f1f5f9; /* Light text */
+}
+
+/* Header & Footer (Dark) */
+.dark header,
+.dark footer {
+  background-color: #1e293bcc;
+  color: #f1f5f9;
+  backdrop-filter: blur(10px);
+}
+
+/* Section Cards / Boxes (Dark) */
+.dark section,
+.dark .card,
+.dark .feature-card {
+  background-color: #1e293bcc;
+  color: #f1f5f9;
+  border: 1px solid #334155;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+}
+
+/* Buttons (Dark Mode) */
+.dark button,
+.dark .btn-primary {
+  background-color: #3b82f6;
+  color: white;
+}
+.dark button:hover,
+.dark .btn-primary:hover {
+  background-color: #2563eb;
+}
+
+/* Links & Highlights */
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+.dark a {
+  color: #60a5fa;
+}
+.dark a:hover {
+  color: #93c5fd;
+}
+
+
+/* 🌊 Smooth Floating Animation for Hero Cards */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Base floating-card style (already exists — you can keep it) */
+.floating-card {
+  position: absolute;
+  background: var(--card-bg, #ffffffcc);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  z-index: 5;
+}
+
+/* 🎈 Individual floating animations */
+.card-1 {
+  top: 18%;
+  right: 10%;
+  animation: float 5s ease-in-out infinite;
+}
+
+.card-2 {
+  top: 45%;
+  right: 28%;
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.card-3 {
+  top: 30%;
+  right: 4%;
+  animation: float 7s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+/* Optional: slight hover scale */
+.floating-card:hover {
+  transform: scale(1.05);
+}
+
+
